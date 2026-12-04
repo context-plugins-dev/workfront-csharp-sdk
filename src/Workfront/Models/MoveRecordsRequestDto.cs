@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -16,7 +18,11 @@ public record MoveRecordsRequestDto
     [JsonPropertyName("recordIds")]
     [MinLength(0)]
     [MaxLength(100)]
-    public required IReadOnlyList<string> RecordIds { get; init; }
+    public required IReadOnlyList<string> RecordIds
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Place the moved records immediately AFTER this record. Mutually exclusive with putBeforeRecordId.
@@ -34,4 +40,30 @@ public record MoveRecordsRequestDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(MoveRecordsRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return RecordIds.ValueEquals(other.RecordIds)
+            && PutAfterRecordId.ValueEquals(other.PutAfterRecordId)
+            && PutBeforeRecordId.ValueEquals(other.PutBeforeRecordId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(RecordIds);
+        hash.AddValue(PutAfterRecordId);
+        hash.AddValue(PutBeforeRecordId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -22,7 +24,7 @@ public record RecordTypeDto2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto1WorkfrontRecordTypesApi? CreatedBy { get; init; }
+    public UserReferenceDtoVariantJdvawb? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -37,7 +39,7 @@ public record RecordTypeDto2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoVariantTbjfnl? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -59,7 +61,11 @@ public record RecordTypeDto2
     /// </summary>
     [JsonPropertyName("displayName")]
     [StringLength(255, MinimumLength = 0)]
-    public required string DisplayName { get; init; }
+    public required string DisplayName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the record type purpose. Maximum 1024 characters.
@@ -109,7 +115,7 @@ public record RecordTypeDto2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("permissionSettings")]
-    public RecordTypePermissionSettingsDto1? PermissionSettings { get; init; }
+    public RecordTypePermissionSettingsDtoVariantZnhpzr? PermissionSettings { get; init; }
 
     /// <summary>
     /// External options for external record types
@@ -169,4 +175,68 @@ public record RecordTypeDto2
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordTypeDto2? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Alias.ValueEquals(other.Alias)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Description.ValueEquals(other.Description)
+            && PrimaryFieldId.ValueEquals(other.PrimaryFieldId)
+            && Icon.ValueEquals(other.Icon)
+            && Color.ValueEquals(other.Color)
+            && IsExternal.ValueEquals(other.IsExternal)
+            && SourceRecordTypeId.ValueEquals(other.SourceRecordTypeId)
+            && PermissionSettings.ValueEquals(other.PermissionSettings)
+            && ExternalOptions.ValueEquals(other.ExternalOptions)
+            && LinkableWithAllWorkspaces.ValueEquals(other.LinkableWithAllWorkspaces)
+            && LinkableWithWorkspaceIds.ValueEquals(other.LinkableWithWorkspaceIds)
+            && GlobalRecordTypeWorkspaceFieldId.ValueEquals(other.GlobalRecordTypeWorkspaceFieldId)
+            && IsGlobal.ValueEquals(other.IsGlobal)
+            && AuthorizedToCreateDynamicRecordType.ValueEquals(other.AuthorizedToCreateDynamicRecordType)
+            && PrimaryWorkspaceId.ValueEquals(other.PrimaryWorkspaceId)
+            && DynamicWorkspaceIds.ValueEquals(other.DynamicWorkspaceIds)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Alias);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Description);
+        hash.AddValue(PrimaryFieldId);
+        hash.AddValue(Icon);
+        hash.AddValue(Color);
+        hash.AddValue(IsExternal);
+        hash.AddValue(SourceRecordTypeId);
+        hash.AddValue(PermissionSettings);
+        hash.AddValue(ExternalOptions);
+        hash.AddValue(LinkableWithAllWorkspaces);
+        hash.AddValue(LinkableWithWorkspaceIds);
+        hash.AddValue(GlobalRecordTypeWorkspaceFieldId);
+        hash.AddValue(IsGlobal);
+        hash.AddValue(AuthorizedToCreateDynamicRecordType);
+        hash.AddValue(PrimaryWorkspaceId);
+        hash.AddValue(DynamicWorkspaceIds);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

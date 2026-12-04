@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Logical operator for combining filter conditions
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FilterOperator>))]
-public sealed record FilterOperator : OpenStringEnum<FilterOperator>
+public sealed class FilterOperator : OpenStringEnum<FilterOperator>
 {
     private FilterOperator(string value) : base(value)
     {

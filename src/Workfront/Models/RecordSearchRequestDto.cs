@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -28,7 +30,7 @@ public record RecordSearchRequestDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("filter")]
-    public FilterGroupDto1? Filter { get; init; }
+    public FilterGroupDtoRecordSearchRequestDto? Filter { get; init; }
 
     /// <summary>
     /// Sorting configuration for records
@@ -60,4 +62,38 @@ public record RecordSearchRequestDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordSearchRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return RecordTypeId.ValueEquals(other.RecordTypeId)
+            && RecordTypeAlias.ValueEquals(other.RecordTypeAlias)
+            && Filter.ValueEquals(other.Filter)
+            && Sort.ValueEquals(other.Sort)
+            && Group.ValueEquals(other.Group)
+            && ScopeWorkspaceIds.ValueEquals(other.ScopeWorkspaceIds)
+            && GlobalRecordTypeWorkspaceFieldId.ValueEquals(other.GlobalRecordTypeWorkspaceFieldId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(RecordTypeId);
+        hash.AddValue(RecordTypeAlias);
+        hash.AddValue(Filter);
+        hash.AddValue(Sort);
+        hash.AddValue(Group);
+        hash.AddValue(ScopeWorkspaceIds);
+        hash.AddValue(GlobalRecordTypeWorkspaceFieldId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

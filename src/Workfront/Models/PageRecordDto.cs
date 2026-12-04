@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -52,4 +54,46 @@ public record PageRecordDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(PageRecordDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return TotalElements.ValueEquals(other.TotalElements)
+            && TotalPages.ValueEquals(other.TotalPages)
+            && Pageable.ValueEquals(other.Pageable)
+            && First.ValueEquals(other.First)
+            && Last.ValueEquals(other.Last)
+            && Size.ValueEquals(other.Size)
+            && Content.ValueEquals(other.Content)
+            && Number.ValueEquals(other.Number)
+            && Sort.ValueEquals(other.Sort)
+            && NumberOfElements.ValueEquals(other.NumberOfElements)
+            && Empty.ValueEquals(other.Empty)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(TotalElements);
+        hash.AddValue(TotalPages);
+        hash.AddValue(Pageable);
+        hash.AddValue(First);
+        hash.AddValue(Last);
+        hash.AddValue(Size);
+        hash.AddValue(Content);
+        hash.AddValue(Number);
+        hash.AddValue(Sort);
+        hash.AddValue(NumberOfElements);
+        hash.AddValue(Empty);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

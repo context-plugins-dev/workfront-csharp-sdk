@@ -48,14 +48,14 @@ public record HistoryEntryDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("before")]
-    public CellValueDto1? Before { get; init; }
+    public CellValueDtoHistoryEntryDto? Before { get; init; }
 
     /// <summary>
     /// Field state after the change
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("after")]
-    public CellValueDto2? After { get; init; }
+    public CellValueDtoHistoryEntryDtoVariantSkothl? After { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

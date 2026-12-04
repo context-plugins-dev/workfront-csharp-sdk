@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Timeline scale type for timeline views
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TimelineScale>))]
-public sealed record TimelineScale : OpenStringEnum<TimelineScale>
+public sealed class TimelineScale : OpenStringEnum<TimelineScale>
 {
     private TimelineScale(string value) : base(value)
     {

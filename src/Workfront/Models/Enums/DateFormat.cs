@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Date format
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<DateFormat>))]
-public sealed record DateFormat : OpenStringEnum<DateFormat>
+public sealed class DateFormat : OpenStringEnum<DateFormat>
 {
     private DateFormat(string value) : base(value)
     {

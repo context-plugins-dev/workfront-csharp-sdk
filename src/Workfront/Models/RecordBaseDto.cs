@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -22,7 +25,7 @@ public record RecordBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto3? CreatedBy { get; init; }
+    public UserReferenceDtoVariantJdvawb? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -37,7 +40,7 @@ public record RecordBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoVariantTbjfnl? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -59,7 +62,11 @@ public record RecordBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("data")]
-    public IReadOnlyDictionary<string, object>? Data { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Data
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// URL of the record thumbnail image
@@ -73,8 +80,46 @@ public record RecordBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("coverImage")]
-    public CoverImageDto2? CoverImage { get; init; }
+    public CoverImageDtoVariantJcipwo? CoverImage { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordBaseDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && RecordTypeId.ValueEquals(other.RecordTypeId)
+            && Data.ValueEquals(other.Data)
+            && ThumbnailUrl.ValueEquals(other.ThumbnailUrl)
+            && CoverImage.ValueEquals(other.CoverImage)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(RecordTypeId);
+        hash.AddValue(Data);
+        hash.AddValue(ThumbnailUrl);
+        hash.AddValue(CoverImage);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

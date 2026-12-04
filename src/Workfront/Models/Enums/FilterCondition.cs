@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Supported filter conditions for record search
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<FilterCondition>))]
-public sealed record FilterCondition : OpenStringEnum<FilterCondition>
+public sealed class FilterCondition : OpenStringEnum<FilterCondition>
 {
     private FilterCondition(string value) : base(value)
     {

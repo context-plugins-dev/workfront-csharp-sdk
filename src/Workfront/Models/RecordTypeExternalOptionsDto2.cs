@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -29,8 +31,38 @@ public record RecordTypeExternalOptionsDto2
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("fields")]
-    public IReadOnlyDictionary<string, string>? Fields { get; init; }
+    public IReadOnlyDictionary<string, string>? Fields
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordTypeExternalOptionsDto2? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Connection.ValueEquals(other.Connection)
+            && Object.ValueEquals(other.Object)
+            && Fields.ValueEquals(other.Fields)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Connection);
+        hash.AddValue(Object);
+        hash.AddValue(Fields);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

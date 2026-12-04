@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Type of the field. Subject to per-record-type quotas: max 20 PARAGRAPH (long text), max 20 FORMULA, max 30 REFERENCE.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeEnum>))]
-public sealed record TypeEnum : OpenStringEnum<TypeEnum>
+public sealed class TypeEnum : OpenStringEnum<TypeEnum>
 {
     private TypeEnum(string value) : base(value)
     {

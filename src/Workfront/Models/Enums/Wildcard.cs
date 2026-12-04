@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Set wildcard access mode for a record. Only valid for records.
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Wildcard>))]
-public sealed record Wildcard : OpenStringEnum<Wildcard>
+public sealed class Wildcard : OpenStringEnum<Wildcard>
 {
     private Wildcard(string value) : base(value)
     {

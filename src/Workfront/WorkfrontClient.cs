@@ -21,7 +21,6 @@ public sealed class WorkfrontClient
         var queryParameterFactory = new QueryParameterFactory([]);
         var templateParamsFactory = new TemplateParamsFactory([]);
         var urlFactory = new UriFactory(queryParameterFactory, templateParamsFactory);
-        var httpStatusPolicy = new HttpStatusPolicy([]);
         var headersFactory = new HeadersFactory([
             new HeaderParam("User-Agent", "WorkfrontClient/1.0 CSharp"),
             new HeaderParam("X-APIMatic-Lang", "CSharp"),
@@ -30,7 +29,8 @@ public sealed class WorkfrontClient
             new HeaderParam("X-APIMatic-OS", RuntimeEnvironment.Os),
             new HeaderParam("X-APIMatic-Runtime", RuntimeEnvironment.Runtime),
         ]);
-        var resiliencePipelineFactory = new ResiliencePipelineFactory(options.Retry, options.TimeProvider);
+        var retryPolicy = new RetryPolicy(options.Retry, options.TimeProvider);
+        var sendTimeout = SendTimeout.Create(options.Timeout, options.TimeProvider);
         var httpLogger = new HttpLogger(
             options.Logging.WithEnvironmentDefaults("WORKFRONT_LOG"),
             "WorkfrontClient",
@@ -40,9 +40,9 @@ public sealed class WorkfrontClient
             new RawClient(
                 httpClient,
                 urlFactory,
-                httpStatusPolicy,
                 headersFactory,
-                resiliencePipelineFactory,
+                retryPolicy,
+                sendTimeout,
                 httpLogger,
                 options.Hooks,
                 responseContexts);

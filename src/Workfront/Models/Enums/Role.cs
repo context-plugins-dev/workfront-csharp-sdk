@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Role of the subject on this resource
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Role>))]
-public sealed record Role : OpenStringEnum<Role>
+public sealed class Role : OpenStringEnum<Role>
 {
     private Role(string value) : base(value)
     {

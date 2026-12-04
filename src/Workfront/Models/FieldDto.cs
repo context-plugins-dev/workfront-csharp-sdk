@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -23,7 +25,7 @@ public record FieldDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto3? CreatedBy { get; init; }
+    public UserReferenceDtoVariantJdvawb? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -38,7 +40,7 @@ public record FieldDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoFieldDto? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -83,7 +85,7 @@ public record FieldDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("linkedField")]
-    public FieldDto1? LinkedField { get; init; }
+    public FieldDtoVariantCavycu? LinkedField { get; init; }
 
     /// <summary>
     /// Field options for single-select and multi-select fields
@@ -178,4 +180,70 @@ public record FieldDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FieldDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Alias.ValueEquals(other.Alias)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Type.ValueEquals(other.Type)
+            && Description.ValueEquals(other.Description)
+            && LinkedField.ValueEquals(other.LinkedField)
+            && Options.ValueEquals(other.Options)
+            && DefaultOptions.ValueEquals(other.DefaultOptions)
+            && DateOptions.ValueEquals(other.DateOptions)
+            && NumberOptions.ValueEquals(other.NumberOptions)
+            && ReferenceOptions.ValueEquals(other.ReferenceOptions)
+            && LookupOptions.ValueEquals(other.LookupOptions)
+            && FormulaOptions.ValueEquals(other.FormulaOptions)
+            && UserOptions.ValueEquals(other.UserOptions)
+            && DefaultUsers.ValueEquals(other.DefaultUsers)
+            && AttachmentOptions.ValueEquals(other.AttachmentOptions)
+            && HasError.ValueEquals(other.HasError)
+            && IsHtmlNative.ValueEquals(other.IsHtmlNative)
+            && Metadata.ValueEquals(other.Metadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Alias);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Type);
+        hash.AddValue(Description);
+        hash.AddValue(LinkedField);
+        hash.AddValue(Options);
+        hash.AddValue(DefaultOptions);
+        hash.AddValue(DateOptions);
+        hash.AddValue(NumberOptions);
+        hash.AddValue(ReferenceOptions);
+        hash.AddValue(LookupOptions);
+        hash.AddValue(FormulaOptions);
+        hash.AddValue(UserOptions);
+        hash.AddValue(DefaultUsers);
+        hash.AddValue(AttachmentOptions);
+        hash.AddValue(HasError);
+        hash.AddValue(IsHtmlNative);
+        hash.AddValue(Metadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

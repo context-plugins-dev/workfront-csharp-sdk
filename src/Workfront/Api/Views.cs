@@ -32,7 +32,7 @@ public sealed class Views
     /// Create View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ViewDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateViewError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Views
     /// Delete View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteViewError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class Views
     /// Get View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ViewDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetViewError"/> when the server returns an error response.</exception>
@@ -113,7 +113,7 @@ public sealed class Views
     /// Get Views by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CursorResponseViewDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetViewsByRecordTypeError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class Views
     /// Patch View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ViewDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchViewError"/> when the server returns an error response.</exception>
@@ -167,7 +167,7 @@ public sealed class Views
     /// Update View
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="ViewDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateViewError"/> when the server returns an error response.</exception>

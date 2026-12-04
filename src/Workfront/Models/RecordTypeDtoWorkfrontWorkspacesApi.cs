@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -77,4 +79,58 @@ public record RecordTypeDtoWorkfrontWorkspacesApi
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordTypeDtoWorkfrontWorkspacesApi? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && CustomerId.ValueEquals(other.CustomerId)
+            && ImsOrgId.ValueEquals(other.ImsOrgId)
+            && Alias.ValueEquals(other.Alias)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Permission.ValueEquals(other.Permission)
+            && PrimaryFieldId.ValueEquals(other.PrimaryFieldId)
+            && Icon.ValueEquals(other.Icon)
+            && Description.ValueEquals(other.Description)
+            && Color.ValueEquals(other.Color)
+            && Fields.ValueEquals(other.Fields)
+            && IsExternal.ValueEquals(other.IsExternal)
+            && ExternalOptions.ValueEquals(other.ExternalOptions)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(CustomerId);
+        hash.AddValue(ImsOrgId);
+        hash.AddValue(Alias);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Permission);
+        hash.AddValue(PrimaryFieldId);
+        hash.AddValue(Icon);
+        hash.AddValue(Description);
+        hash.AddValue(Color);
+        hash.AddValue(Fields);
+        hash.AddValue(IsExternal);
+        hash.AddValue(ExternalOptions);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

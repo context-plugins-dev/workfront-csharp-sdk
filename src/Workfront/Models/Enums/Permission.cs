@@ -5,7 +5,7 @@ using Workfront.Core.Enum;
 namespace Workfront.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Permission>))]
-public sealed record Permission : OpenStringEnum<Permission>
+public sealed class Permission : OpenStringEnum<Permission>
 {
     private Permission(string value) : base(value)
     {

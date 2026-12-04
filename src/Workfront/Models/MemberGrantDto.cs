@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Workfront.Core.Models;
@@ -15,19 +16,31 @@ public record MemberGrantDto
     /// </summary>
     [JsonPropertyName("subjectId")]
     [MinLength(1)]
-    public required string SubjectId { get; init; }
+    public required string SubjectId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Type of the subject
     /// </summary>
     [JsonPropertyName("subjectType")]
-    public required SubjectType SubjectType { get; init; }
+    public required SubjectType SubjectType
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Role to assign to the subject
     /// </summary>
     [JsonPropertyName("role")]
-    public required Role1 Role { get; init; }
+    public required RoleMemberGrantDto Role
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

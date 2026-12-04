@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Layout for timeline views: 'stacked' or 'swimlane'
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TimelineLayout>))]
-public sealed record TimelineLayout : OpenStringEnum<TimelineLayout>
+public sealed class TimelineLayout : OpenStringEnum<TimelineLayout>
 {
     private TimelineLayout(string value) : base(value)
     {

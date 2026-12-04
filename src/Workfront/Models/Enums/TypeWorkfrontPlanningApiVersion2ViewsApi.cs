@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Type of the view (TABLE, TIMELINE, CALENDAR, LIST, GALLERY)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeWorkfrontPlanningApiVersion2ViewsApi>))]
-public sealed record TypeWorkfrontPlanningApiVersion2ViewsApi : OpenStringEnum<TypeWorkfrontPlanningApiVersion2ViewsApi>
+public sealed class TypeWorkfrontPlanningApiVersion2ViewsApi : OpenStringEnum<TypeWorkfrontPlanningApiVersion2ViewsApi>
 {
     private TypeWorkfrontPlanningApiVersion2ViewsApi(string value) : base(value)
     {

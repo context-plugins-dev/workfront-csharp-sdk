@@ -16,11 +16,11 @@ public record FieldNumberOptions
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("currency")]
-    public Currency1? Currency { get; init; }
+    public CurrencyFieldNumberOptions? Currency { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("visualizationType")]
-    public VisualizationType1? VisualizationType { get; init; }
+    public VisualizationTypeFieldNumberOptions? VisualizationType { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

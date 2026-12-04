@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// External connection type
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Connection>))]
-public sealed record Connection : OpenStringEnum<Connection>
+public sealed class Connection : OpenStringEnum<Connection>
 {
     private Connection(string value) : base(value)
     {

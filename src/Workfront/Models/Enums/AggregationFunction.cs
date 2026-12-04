@@ -5,7 +5,7 @@ using Workfront.Core.Enum;
 namespace Workfront.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<AggregationFunction>))]
-public sealed record AggregationFunction : OpenStringEnum<AggregationFunction>
+public sealed class AggregationFunction : OpenStringEnum<AggregationFunction>
 {
     private AggregationFunction(string value) : base(value)
     {

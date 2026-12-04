@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Type of the subject
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<SubjectType>))]
-public sealed record SubjectType : OpenStringEnum<SubjectType>
+public sealed class SubjectType : OpenStringEnum<SubjectType>
 {
     private SubjectType(string value) : base(value)
     {

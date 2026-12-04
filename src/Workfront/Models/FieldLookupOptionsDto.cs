@@ -27,7 +27,7 @@ public record FieldLookupOptionsDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("sourceField")]
-    public FieldDto2? SourceField { get; init; }
+    public FieldDtoFieldLookupOptionsDto? SourceField { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

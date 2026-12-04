@@ -16,7 +16,7 @@ public record FieldNumberOptionsDtoWorkfrontRecordTypesApi
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("currency")]
-    public CurrencyWorkfrontRecordTypesApi? Currency { get; init; }
+    public CurrencyFieldNumberOptions? Currency { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

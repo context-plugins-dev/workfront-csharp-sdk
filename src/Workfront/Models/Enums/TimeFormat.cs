@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Time format
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TimeFormat>))]
-public sealed record TimeFormat : OpenStringEnum<TimeFormat>
+public sealed class TimeFormat : OpenStringEnum<TimeFormat>
 {
     private TimeFormat(string value) : base(value)
     {

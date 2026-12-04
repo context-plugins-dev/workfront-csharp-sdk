@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Type of the authorization subject
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<TypeWorkfrontRecordTypesApi>))]
-public sealed record TypeWorkfrontRecordTypesApi : OpenStringEnum<TypeWorkfrontRecordTypesApi>
+public sealed class TypeWorkfrontRecordTypesApi : OpenStringEnum<TypeWorkfrontRecordTypesApi>
 {
     private TypeWorkfrontRecordTypesApi(string value) : base(value)
     {

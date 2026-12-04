@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -47,4 +49,34 @@ public record UpdateMembersRequestDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(UpdateMembersRequestDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Grant.ValueEquals(other.Grant)
+            && Update.ValueEquals(other.Update)
+            && Revoke.ValueEquals(other.Revoke)
+            && InheritViewOnly.ValueEquals(other.InheritViewOnly)
+            && Wildcard.ValueEquals(other.Wildcard)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Grant);
+        hash.AddValue(Update);
+        hash.AddValue(Revoke);
+        hash.AddValue(InheritViewOnly);
+        hash.AddValue(Wildcard);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

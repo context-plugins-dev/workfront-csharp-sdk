@@ -2,6 +2,8 @@
 
 Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
+Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
+
 > Source: [WorkfrontClient](src/Workfront/WorkfrontClient.cs)
 
 ## Fields
@@ -423,7 +425,7 @@ catch (ApiException<UpdateFieldError> ex)
 > Source: [Permissions](src/Workfront/Api/Permissions.cs)
 
 <details>
-<summary><code>Task&lt;object&gt; CreateAccessRequest(CreateAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
+<summary><code>Task&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;&gt; CreateAccessRequest(CreateAccessRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code></summary>
 
 <dl>
 <dd>
@@ -451,7 +453,7 @@ try
         ResourceType = "some example string",
         ResourceId = "some example string",
     });
-    // TODO: Handle 'response' of type object
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
 }
 catch (ApiException<CreateAccessRequestError> ex)
 {
@@ -480,7 +482,7 @@ catch (ApiException<CreateAccessRequestError> ex)
 <dl>
 <dd>
 
-**OnSuccess**: <code>object</code>
+**OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/Workfront/Core/Exceptions/ApiException.cs)&lt;[CreateAccessRequestError](src/Workfront/Errors/CreateAccessRequestError.cs)&gt;</code>
 

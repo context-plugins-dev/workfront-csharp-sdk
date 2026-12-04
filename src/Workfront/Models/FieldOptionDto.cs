@@ -1,4 +1,7 @@
+using System;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -13,7 +16,7 @@ public record FieldOptionDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("name")]
-    public object? Name { get; init; }
+    public JsonElement? Name { get; init; }
 
     /// <summary>
     /// Display name for the option
@@ -38,4 +41,32 @@ public record FieldOptionDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FieldOptionDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Name.ValueEquals(other.Name)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Color.ValueEquals(other.Color)
+            && GroupId.ValueEquals(other.GroupId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Name);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Color);
+        hash.AddValue(GroupId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

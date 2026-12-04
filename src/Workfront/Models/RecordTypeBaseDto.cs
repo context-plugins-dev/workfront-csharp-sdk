@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Workfront.Core.Models;
@@ -21,7 +22,7 @@ public record RecordTypeBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto1WorkfrontRecordTypesApi? CreatedBy { get; init; }
+    public UserReferenceDtoVariantJdvawb? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -36,7 +37,7 @@ public record RecordTypeBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoVariantTbjfnl? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -58,7 +59,11 @@ public record RecordTypeBaseDto
     /// </summary>
     [JsonPropertyName("displayName")]
     [StringLength(255, MinimumLength = 0)]
-    public required string DisplayName { get; init; }
+    public required string DisplayName
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Description of the record type purpose. Maximum 1024 characters.
@@ -108,7 +113,7 @@ public record RecordTypeBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("permissionSettings")]
-    public RecordTypePermissionSettingsDto1? PermissionSettings { get; init; }
+    public RecordTypePermissionSettingsDtoVariantZnhpzr? PermissionSettings { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

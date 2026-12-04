@@ -27,7 +27,7 @@ public record AccessRequestDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("requester")]
-    public RequesterDto1? Requester { get; init; }
+    public RequesterDtoAccessRequestDto? Requester { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

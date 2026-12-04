@@ -5,7 +5,7 @@ using Workfront.Core.Enum;
 namespace Workfront.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<DateFormatWorkfrontRecordTypesApi>))]
-public sealed record DateFormatWorkfrontRecordTypesApi : OpenStringEnum<DateFormatWorkfrontRecordTypesApi>
+public sealed class DateFormatWorkfrontRecordTypesApi : OpenStringEnum<DateFormatWorkfrontRecordTypesApi>
 {
     private DateFormatWorkfrontRecordTypesApi(string value) : base(value)
     {

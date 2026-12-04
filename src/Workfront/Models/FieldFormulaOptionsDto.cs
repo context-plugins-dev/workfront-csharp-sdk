@@ -28,14 +28,14 @@ public record FieldFormulaOptionsDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("numberOptions")]
-    public FieldNumberOptions2? NumberOptions { get; init; }
+    public FieldNumberOptionsFieldFormulaOptionsDto? NumberOptions { get; init; }
 
     /// <summary>
     /// Date options for date-type formulas
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("dateOptions")]
-    public FieldDateOptions2? DateOptions { get; init; }
+    public FieldDateOptionsFieldFormulaOptionsDto? DateOptions { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

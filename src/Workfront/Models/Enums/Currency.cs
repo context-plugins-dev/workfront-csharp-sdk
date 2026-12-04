@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Currency code (e.g. USD, EUR, GBP); only for currency fields
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Currency>))]
-public sealed record Currency : OpenStringEnum<Currency>
+public sealed class Currency : OpenStringEnum<Currency>
 {
     private Currency(string value) : base(value)
     {

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -56,22 +58,60 @@ public record FieldSnapshotDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("dateOptions")]
-    public FieldDateOptionsDto1? DateOptions { get; init; }
+    public FieldDateOptionsDtoFieldSnapshotDto? DateOptions { get; init; }
 
     /// <summary>
     /// Number-specific configuration options
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("numberOptions")]
-    public FieldNumberOptionsDto2? NumberOptions { get; init; }
+    public FieldNumberOptionsDtoFieldSnapshotDto? NumberOptions { get; init; }
 
     /// <summary>
     /// User-specific configuration options
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("userOptions")]
-    public FieldUserOptionsDto2? UserOptions { get; init; }
+    public FieldUserOptionsDtoFieldSnapshotDto? UserOptions { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FieldSnapshotDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && Type.ValueEquals(other.Type)
+            && DisplayName.ValueEquals(other.DisplayName)
+            && Description.ValueEquals(other.Description)
+            && HasError.ValueEquals(other.HasError)
+            && Options.ValueEquals(other.Options)
+            && DateOptions.ValueEquals(other.DateOptions)
+            && NumberOptions.ValueEquals(other.NumberOptions)
+            && UserOptions.ValueEquals(other.UserOptions)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(Type);
+        hash.AddValue(DisplayName);
+        hash.AddValue(Description);
+        hash.AddValue(HasError);
+        hash.AddValue(Options);
+        hash.AddValue(DateOptions);
+        hash.AddValue(NumberOptions);
+        hash.AddValue(UserOptions);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

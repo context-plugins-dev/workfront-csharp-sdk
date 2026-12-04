@@ -8,7 +8,7 @@ public record GroupColoring
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("selected")]
-    public Selected1? Selected { get; init; }
+    public SelectedGroupColoring? Selected { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

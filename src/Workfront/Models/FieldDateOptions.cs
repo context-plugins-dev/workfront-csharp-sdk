@@ -8,11 +8,11 @@ public record FieldDateOptions
 {
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("dateFormat")]
-    public DateFormat1? DateFormat { get; init; }
+    public DateFormatFieldDateOptions? DateFormat { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("timeFormat")]
-    public TimeFormat1? TimeFormat { get; init; }
+    public TimeFormatFieldDateOptions? TimeFormat { get; init; }
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("useSameTimezoneForAllCollaborators")]

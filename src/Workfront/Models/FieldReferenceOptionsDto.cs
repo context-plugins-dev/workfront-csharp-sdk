@@ -1,5 +1,8 @@
+using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -63,21 +66,25 @@ public record FieldReferenceOptionsDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("backField")]
-    public FieldDto4? BackField { get; init; }
+    public FieldDtoFieldReferenceOptionsDto? BackField { get; init; }
 
     /// <summary>
     /// External options for external references
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("externalOptions")]
-    public FieldReferenceExternalOptionsDto2? ExternalOptions { get; init; }
+    public FieldReferenceExternalOptionsDtoFieldReferenceOptionsDto? ExternalOptions { get; init; }
 
     /// <summary>
     /// Filters for the reference field
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("filters")]
-    public IReadOnlyDictionary<string, object>? Filters { get; init; }
+    public IReadOnlyDictionary<string, JsonElement>? Filters
+    {
+        get;
+        init => field = value?.ToOrdinalDictionary();
+    }
 
     /// <summary>
     /// Lookup fields for the reference
@@ -102,4 +109,50 @@ public record FieldReferenceOptionsDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(FieldReferenceOptionsDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Multiple.ValueEquals(other.Multiple)
+            && ShowThumbnail.ValueEquals(other.ShowThumbnail)
+            && ShowTitle.ValueEquals(other.ShowTitle)
+            && ShowColor.ValueEquals(other.ShowColor)
+            && RecordTypeId.ValueEquals(other.RecordTypeId)
+            && IsExternal.ValueEquals(other.IsExternal)
+            && CreateBackReference.ValueEquals(other.CreateBackReference)
+            && BackField.ValueEquals(other.BackField)
+            && ExternalOptions.ValueEquals(other.ExternalOptions)
+            && Filters.ValueEquals(other.Filters)
+            && LookupFields.ValueEquals(other.LookupFields)
+            && ScopeWorkspaceIds.ValueEquals(other.ScopeWorkspaceIds)
+            && GlobalRecordTypeWorkspaceFieldId.ValueEquals(other.GlobalRecordTypeWorkspaceFieldId)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Multiple);
+        hash.AddValue(ShowThumbnail);
+        hash.AddValue(ShowTitle);
+        hash.AddValue(ShowColor);
+        hash.AddValue(RecordTypeId);
+        hash.AddValue(IsExternal);
+        hash.AddValue(CreateBackReference);
+        hash.AddValue(BackField);
+        hash.AddValue(ExternalOptions);
+        hash.AddValue(Filters);
+        hash.AddValue(LookupFields);
+        hash.AddValue(ScopeWorkspaceIds);
+        hash.AddValue(GlobalRecordTypeWorkspaceFieldId);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

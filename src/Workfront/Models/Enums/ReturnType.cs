@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Return type of the formula
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ReturnType>))]
-public sealed record ReturnType : OpenStringEnum<ReturnType>
+public sealed class ReturnType : OpenStringEnum<ReturnType>
 {
     private ReturnType(string value) : base(value)
     {

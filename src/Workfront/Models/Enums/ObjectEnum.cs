@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// External object type
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<ObjectEnum>))]
-public sealed record ObjectEnum : OpenStringEnum<ObjectEnum>
+public sealed class ObjectEnum : OpenStringEnum<ObjectEnum>
 {
     private ObjectEnum(string value) : base(value)
     {

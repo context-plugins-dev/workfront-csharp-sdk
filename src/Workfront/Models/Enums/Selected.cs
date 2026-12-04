@@ -5,7 +5,7 @@ using Workfront.Core.Enum;
 namespace Workfront.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<Selected>))]
-public sealed record Selected : OpenStringEnum<Selected>
+public sealed class Selected : OpenStringEnum<Selected>
 {
     private Selected(string value) : base(value)
     {

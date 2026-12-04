@@ -32,7 +32,7 @@ public sealed class Fields
     /// Create Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FieldDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateFieldError"/> when the server returns an error response.</exception>
@@ -59,7 +59,7 @@ public sealed class Fields
     /// Delete Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteFieldError"/> when the server returns an error response.</exception>
@@ -86,7 +86,7 @@ public sealed class Fields
     /// Get Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FieldDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetFieldError"/> when the server returns an error response.</exception>
@@ -113,7 +113,7 @@ public sealed class Fields
     /// Get Fields by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CursorResponseFieldDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetFieldsByRecordTypeError"/> when the server returns an error response.</exception>
@@ -140,7 +140,7 @@ public sealed class Fields
     /// Patch Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FieldDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchFieldError"/> when the server returns an error response.</exception>
@@ -167,7 +167,7 @@ public sealed class Fields
     /// Update Field
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="FieldDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateFieldError"/> when the server returns an error response.</exception>

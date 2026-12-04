@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// OPEN (all workspace contributors can edit new records) or RESTRICTED (only the creator + selected subjects can edit; inheritance of edit access disabled)
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<Mode>))]
-public sealed record Mode : OpenStringEnum<Mode>
+public sealed class Mode : OpenStringEnum<Mode>
 {
     private Mode(string value) : base(value)
     {

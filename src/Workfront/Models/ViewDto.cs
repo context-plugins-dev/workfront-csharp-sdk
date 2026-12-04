@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.AnyOf;
 using Workfront.Models.Enums;
@@ -24,7 +26,7 @@ public record ViewDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto1WorkfrontRecordTypesApi? CreatedBy { get; init; }
+    public UserReferenceDtoViewDto? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -39,7 +41,7 @@ public record ViewDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoViewDtoVariantTbjfnl? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -54,13 +56,21 @@ public record ViewDto
     /// </summary>
     [JsonPropertyName("name")]
     [StringLength(255, MinimumLength = 0)]
-    public required string Name { get; init; }
+    public required string Name
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Type of the view (TABLE, TIMELINE, CALENDAR, LIST, GALLERY)
     /// </summary>
     [JsonPropertyName("type")]
-    public required TypeWorkfrontPlanningApiVersion2ViewsApi Type { get; init; }
+    public required TypeWorkfrontPlanningApiVersion2ViewsApi Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// ID of the record type this view belongs to
@@ -74,14 +84,14 @@ public record ViewDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("filter")]
-    public IReadOnlyList<FilterNodeDto>? Filter { get; init; }
+    public IReadOnlyList<FilterNodeDtoViewDto>? Filter { get; init; }
 
     /// <summary>
     /// Grouping configuration for records in this view
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("grouping")]
-    public IReadOnlyList<GroupDtoWorkfrontPlanningApiVersion2ViewsApi>? Grouping { get; init; }
+    public IReadOnlyList<GroupDto>? Grouping { get; init; }
 
     /// <summary>
     /// Sorting configuration for records in this view
@@ -95,7 +105,7 @@ public record ViewDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("metadata")]
-    public ViewMetadataDto1? Metadata { get; init; }
+    public ViewMetadataDtoViewDto? Metadata { get; init; }
 
     /// <summary>
     /// Whether this view is hidden from the view list
@@ -120,4 +130,54 @@ public record ViewDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ViewDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Name.ValueEquals(other.Name)
+            && Type.ValueEquals(other.Type)
+            && RecordTypeId.ValueEquals(other.RecordTypeId)
+            && Filter.ValueEquals(other.Filter)
+            && Grouping.ValueEquals(other.Grouping)
+            && Sorting.ValueEquals(other.Sorting)
+            && Metadata.ValueEquals(other.Metadata)
+            && IsHidden.ValueEquals(other.IsHidden)
+            && IsPublicShared.ValueEquals(other.IsPublicShared)
+            && IsRestricted.ValueEquals(other.IsRestricted)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Name);
+        hash.AddValue(Type);
+        hash.AddValue(RecordTypeId);
+        hash.AddValue(Filter);
+        hash.AddValue(Grouping);
+        hash.AddValue(Sorting);
+        hash.AddValue(Metadata);
+        hash.AddValue(IsHidden);
+        hash.AddValue(IsPublicShared);
+        hash.AddValue(IsRestricted);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

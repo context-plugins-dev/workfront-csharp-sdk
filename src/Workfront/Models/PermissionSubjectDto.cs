@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Workfront.Core.Models;
@@ -15,13 +16,21 @@ public record PermissionSubjectDto
     /// </summary>
     [JsonPropertyName("id")]
     [MinLength(1)]
-    public required string Id { get; init; }
+    public required string Id
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Type of the subject
     /// </summary>
     [JsonPropertyName("type")]
-    public required Type1 Type { get; init; }
+    public required TypePermissionSubjectDto Type
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Display name of the subject, resolved from Redrock at read time

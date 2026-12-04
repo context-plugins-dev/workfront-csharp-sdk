@@ -35,14 +35,14 @@ public record RecordBulkResultItemDtoObject
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("error")]
-    public RecordBulkItemErrorDto2? Error { get; init; }
+    public RecordBulkItemErrorDtoRecordBulkResultItemDtoObject? Error { get; init; }
 
     /// <summary>
     /// Record payload. Present on successful create, update, and patch items.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("record")]
-    public RecordDto22? Record { get; init; }
+    public RecordDto2RecordBulkResultItemDtoObject? Record { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

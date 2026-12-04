@@ -5,7 +5,7 @@ using Workfront.Core.Enum;
 namespace Workfront.Models.Enums;
 
 [JsonConverter(typeof(StringEnumConverter<ConnectionWorkfrontRecordsApi>))]
-public sealed record ConnectionWorkfrontRecordsApi : OpenStringEnum<ConnectionWorkfrontRecordsApi>
+public sealed class ConnectionWorkfrontRecordsApi : OpenStringEnum<ConnectionWorkfrontRecordsApi>
 {
     private ConnectionWorkfrontRecordsApi(string value) : base(value)
     {

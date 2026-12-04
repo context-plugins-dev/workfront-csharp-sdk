@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 using Workfront.Core.Models;
@@ -15,14 +16,18 @@ public record SortDto
     /// </summary>
     [JsonPropertyName("fieldId")]
     [MinLength(1)]
-    public required string FieldId { get; init; }
+    public required string FieldId
+    {
+        get;
+        init => field = value ?? throw new ArgumentNullException(nameof(value));
+    }
 
     /// <summary>
     /// Sort direction (asc or desc). Defaults to asc if omitted.
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("direction")]
-    public Direction1? Direction { get; init; }
+    public DirectionSortDto? Direction { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

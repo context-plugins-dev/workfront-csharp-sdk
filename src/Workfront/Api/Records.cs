@@ -33,7 +33,7 @@ public sealed class Records
     /// Bulk Create Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordBulkResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BulkCreateRecordsError"/> when the server returns an error response.</exception>
@@ -60,7 +60,7 @@ public sealed class Records
     /// Bulk Delete Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordBulkResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BulkDeleteRecordsError"/> when the server returns an error response.</exception>
@@ -87,7 +87,7 @@ public sealed class Records
     /// Bulk Patch Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordBulkResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BulkPatchRecordsError"/> when the server returns an error response.</exception>
@@ -114,7 +114,7 @@ public sealed class Records
     /// Bulk Update Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordBulkResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="BulkUpdateRecordsError"/> when the server returns an error response.</exception>
@@ -141,7 +141,7 @@ public sealed class Records
     /// Create Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -168,7 +168,7 @@ public sealed class Records
     /// Delete Record by ID
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -195,7 +195,7 @@ public sealed class Records
     /// Delete thumbnail on record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteThumbnailError"/> when the server returns an error response.</exception>
@@ -222,7 +222,7 @@ public sealed class Records
     /// Delete Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteV2RecordsByIdError"/> when the server returns an error response.</exception>
@@ -249,7 +249,7 @@ public sealed class Records
     /// Get Record Field Change History
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="CursorResponseHistoryEntryDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetHistoryError"/> when the server returns an error response.</exception>
@@ -276,7 +276,7 @@ public sealed class Records
     /// Get Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -303,7 +303,7 @@ public sealed class Records
     /// Get Records by Record Type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PageRecordDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetRecordsByRecordTypeError"/> when the server returns an error response.</exception>
@@ -330,7 +330,7 @@ public sealed class Records
     /// Search Records (GET)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordSearchPageDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV2RecordTypesByRecordTypeIdRecordsSearchError"/> when the server returns an error response.</exception>
@@ -369,7 +369,7 @@ public sealed class Records
     /// Get Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto2"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetV2RecordsByIdError"/> when the server returns an error response.</exception>
@@ -396,7 +396,7 @@ public sealed class Records
     /// Move Records
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordBulkResponseDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="MoveRecordsError"/> when the server returns an error response.</exception>
@@ -423,7 +423,7 @@ public sealed class Records
     /// Patch Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto2"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PatchRecordError"/> when the server returns an error response.</exception>
@@ -450,7 +450,7 @@ public sealed class Records
     /// Create Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto2"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV2RecordTypesByRecordTypeIdRecordsError"/> when the server returns an error response.</exception>
@@ -477,7 +477,7 @@ public sealed class Records
     /// Search Records (POST)
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordSearchPageDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PostV2RecordTypesByRecordTypeIdRecordsSearchError"/> when the server returns an error response.</exception>
@@ -511,7 +511,7 @@ public sealed class Records
     /// Update Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto2"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="PutV2RecordsByIdError"/> when the server returns an error response.</exception>
@@ -538,7 +538,7 @@ public sealed class Records
     /// Search Records by field values
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GroupedRecordsDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -575,7 +575,7 @@ public sealed class Records
     /// Search Records by field values
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="GroupedRecordsDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -606,7 +606,7 @@ public sealed class Records
     /// Update Record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="RawError"/> when the server returns an error response.</exception>
@@ -633,7 +633,7 @@ public sealed class Records
     /// Upload thumbnail on record
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="RecordDto2"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UploadThumbnailError"/> when the server returns an error response.</exception>

@@ -12,7 +12,7 @@ public record FieldDateOptionsDtoWorkfrontRecordTypesApi
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("timeFormat")]
-    public TimeFormatWorkfrontRecordTypesApi? TimeFormat { get; init; }
+    public TimeFormatFieldDateOptions? TimeFormat { get; init; }
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];

@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -15,7 +17,7 @@ public record RecordBulkResponseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("status")]
-    public Status1? Status { get; init; }
+    public StatusRecordBulkResponseDto? Status { get; init; }
 
     /// <summary>
     /// Number of input items submitted.
@@ -61,4 +63,38 @@ public record RecordBulkResponseDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(RecordBulkResponseDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Status.ValueEquals(other.Status)
+            && Total.ValueEquals(other.Total)
+            && Succeeded.ValueEquals(other.Succeeded)
+            && Failed.ValueEquals(other.Failed)
+            && RequestId.ValueEquals(other.RequestId)
+            && Errors.ValueEquals(other.Errors)
+            && Results.ValueEquals(other.Results)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Status);
+        hash.AddValue(Total);
+        hash.AddValue(Succeeded);
+        hash.AddValue(Failed);
+        hash.AddValue(RequestId);
+        hash.AddValue(Errors);
+        hash.AddValue(Results);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

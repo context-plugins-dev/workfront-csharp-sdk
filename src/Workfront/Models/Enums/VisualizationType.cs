@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Display format: TEXT (default), PROGRESS_BAR, or PROGRESS_CIRCLE
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<VisualizationType>))]
-public sealed record VisualizationType : OpenStringEnum<VisualizationType>
+public sealed class VisualizationType : OpenStringEnum<VisualizationType>
 {
     private VisualizationType(string value) : base(value)
     {

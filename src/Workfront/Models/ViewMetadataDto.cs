@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 using Workfront.Models.Enums;
 
@@ -85,7 +87,7 @@ public record ViewMetadataDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("coloring")]
-    public Coloring2? Coloring { get; init; }
+    public ColoringViewMetadataDto? Coloring { get; init; }
 
     /// <summary>
     /// Row height setting for table and calendar views
@@ -117,4 +119,54 @@ public record ViewMetadataDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(ViewMetadataDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Type.ValueEquals(other.Type)
+            && ShowThumbnail.ValueEquals(other.ShowThumbnail)
+            && ShowRecordColoring.ValueEquals(other.ShowRecordColoring)
+            && ColumnMetadata.ValueEquals(other.ColumnMetadata)
+            && NewColumnMetadata.ValueEquals(other.NewColumnMetadata)
+            && RowOrder.ValueEquals(other.RowOrder)
+            && StartDateKey.ValueEquals(other.StartDateKey)
+            && EndDateKey.ValueEquals(other.EndDateKey)
+            && TimelineScale.ValueEquals(other.TimelineScale)
+            && CardFieldIds.ValueEquals(other.CardFieldIds)
+            && Coloring.ValueEquals(other.Coloring)
+            && RowHeight.ValueEquals(other.RowHeight)
+            && TruncateRecordContent.ValueEquals(other.TruncateRecordContent)
+            && TimelineLayout.ValueEquals(other.TimelineLayout)
+            && DynamicFieldMetadata.ValueEquals(other.DynamicFieldMetadata)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Type);
+        hash.AddValue(ShowThumbnail);
+        hash.AddValue(ShowRecordColoring);
+        hash.AddValue(ColumnMetadata);
+        hash.AddValue(NewColumnMetadata);
+        hash.AddValue(RowOrder);
+        hash.AddValue(StartDateKey);
+        hash.AddValue(EndDateKey);
+        hash.AddValue(TimelineScale);
+        hash.AddValue(CardFieldIds);
+        hash.AddValue(Coloring);
+        hash.AddValue(RowHeight);
+        hash.AddValue(TruncateRecordContent);
+        hash.AddValue(TimelineLayout);
+        hash.AddValue(DynamicFieldMetadata);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

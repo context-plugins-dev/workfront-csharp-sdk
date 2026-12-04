@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using Workfront.Core;
@@ -33,14 +34,14 @@ public sealed class Permissions
     /// Request access to a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
-    /// <returns>A <see cref="Task{TResult}"/> of <see cref="object"/> instance.</returns>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="CreateAccessRequestError"/> when the server returns an error response.</exception>
     /// <remarks>
     /// Creates or updates an access request for the current user on the given resource.
     /// </remarks>
-    public Task<object> CreateAccessRequest(CreateAccessRequest request,
+    public Task<IReadOnlyDictionary<string, JsonElement>> CreateAccessRequest(CreateAccessRequest request,
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
@@ -53,7 +54,7 @@ public sealed class Permissions
             [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
             HttpMethod.Post,
             JsonRequest.Create(request.Body),
-            JsonResponse.Create<object>(),
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
             CreateAccessRequestError.Response,
             AuthScheme.None,
             requestOptions,
@@ -63,7 +64,7 @@ public sealed class Permissions
     /// Dismiss access requests
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="DeleteAccessRequestsError"/> when the server returns an error response.</exception>
@@ -93,7 +94,7 @@ public sealed class Permissions
     /// List pending access requests for a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="AccessRequestDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetAccessRequestsError"/> when the server returns an error response.</exception>
@@ -123,7 +124,7 @@ public sealed class Permissions
     /// Get inheritance setting for a record-type
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="InheritanceDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetInheritanceError"/> when the server returns an error response.</exception>
@@ -153,7 +154,7 @@ public sealed class Permissions
     /// Get all members and their roles for a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="IReadOnlyList{T}"/> of <see cref="MemberPermissionDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMembersError"/> when the server returns an error response.</exception>
@@ -183,7 +184,7 @@ public sealed class Permissions
     /// Get current user's effective permissions on a resource
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task{TResult}"/> of <see cref="PermissionDto"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="GetMyPermissionsError"/> when the server returns an error response.</exception>
@@ -213,7 +214,7 @@ public sealed class Permissions
     /// Bulk grant, update, or revoke member permissions
     /// </summary>
     /// <param name="request">The operation's inputs</param>
-    /// <param name="requestOptions">Per-request options, such as an overriding log level for this call</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
     /// <param name="cancellationToken">Cancellation token</param>
     /// <returns>A <see cref="Task"/> instance.</returns>
     /// <exception cref="ApiException{TError}"> of <see cref="UpdateMembersError"/> when the server returns an error response.</exception>

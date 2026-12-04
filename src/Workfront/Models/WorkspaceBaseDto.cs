@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using Workfront.Core.Extensions;
 using Workfront.Core.Models;
 
 namespace Workfront.Models;
@@ -22,7 +24,7 @@ public record WorkspaceBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("createdBy")]
-    public UserReferenceDto3? CreatedBy { get; init; }
+    public UserReferenceDtoWorkspaceBaseDtoVariantJdvawb? CreatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was created
@@ -37,7 +39,7 @@ public record WorkspaceBaseDto
     /// </summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("updatedBy")]
-    public UserReferenceDto1? UpdatedBy { get; init; }
+    public UserReferenceDtoWorkspaceBaseDto? UpdatedBy { get; init; }
 
     /// <summary>
     /// Date/time when this entity was last updated
@@ -101,4 +103,48 @@ public record WorkspaceBaseDto
 
     [JsonExtensionData]
     public AdditionalProperties AdditionalProperties { get; init; } = [];
+
+    public virtual bool Equals(WorkspaceBaseDto? other)
+    {
+        if (ReferenceEquals(this, other))
+            return true;
+
+        if (other is null || EqualityContract != other.EqualityContract)
+            return false;
+
+        return Id.ValueEquals(other.Id)
+            && CreatedBy.ValueEquals(other.CreatedBy)
+            && CreatedAt.ValueEquals(other.CreatedAt)
+            && UpdatedBy.ValueEquals(other.UpdatedBy)
+            && UpdatedAt.ValueEquals(other.UpdatedAt)
+            && Alias.ValueEquals(other.Alias)
+            && Name.ValueEquals(other.Name)
+            && Description.ValueEquals(other.Description)
+            && Color.ValueEquals(other.Color)
+            && Icon.ValueEquals(other.Icon)
+            && OwnerId.ValueEquals(other.OwnerId)
+            && RecordTypeSections.ValueEquals(other.RecordTypeSections)
+            && AdditionalProperties.ValueEquals(other.AdditionalProperties);
+    }
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(EqualityContract);
+        hash.AddValue(Id);
+        hash.AddValue(CreatedBy);
+        hash.AddValue(CreatedAt);
+        hash.AddValue(UpdatedBy);
+        hash.AddValue(UpdatedAt);
+        hash.AddValue(Alias);
+        hash.AddValue(Name);
+        hash.AddValue(Description);
+        hash.AddValue(Color);
+        hash.AddValue(Icon);
+        hash.AddValue(OwnerId);
+        hash.AddValue(RecordTypeSections);
+        hash.AddValue(AdditionalProperties);
+
+        return hash.ToHashCode();
+    }
 }

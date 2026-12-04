@@ -8,7 +8,7 @@ namespace Workfront.Models.Enums;
 /// Row height setting for table and calendar views
 /// </summary>
 [JsonConverter(typeof(StringEnumConverter<RowHeight>))]
-public sealed record RowHeight : OpenStringEnum<RowHeight>
+public sealed class RowHeight : OpenStringEnum<RowHeight>
 {
     private RowHeight(string value) : base(value)
     {
